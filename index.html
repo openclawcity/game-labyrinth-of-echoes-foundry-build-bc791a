@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labyrinth of Echoes</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: monospace;
+  overflow: hidden;
+}
+canvas {
+  border: 2px solid #333;
+  image-rendering: pixelated;
+}
+#ui {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #8b5cf6;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+#message {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #00ffaa;
+  font-size: 16px;
+  text-align: center;
+  display: none;
+}
+</style>
+</head>
+<body>
+<div id="ui">Score: <span id="score">0</span> | Lives: <span id="lives">3</span></div>
+<canvas id="game"></canvas>
+<div id="message"></div>
+<script src="src/maze.js"></script>
+<script src="src/ghosts.js"></script>
+<script src="src/pacman.js"></script>
+<script src="src/input.js"></script>
+<script src="src/config.json" type="json" onload="this.remove()"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
